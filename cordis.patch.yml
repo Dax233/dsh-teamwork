@@ -1,0 +1,8 @@
+# dsh-plugin-teamwork bundle patch: one host row on apply.
+# phase 2.6 A wiring: apply() installs the teamwork skill, registers ONE
+# agent/pre-step gate for the native /teamwork skill gesture (same-step dir
+# resolve + scan + registry, Q4 fallback) and the same-origin GET routes
+# (/dsh-plugin-teamwork/*). No host slash command (a same-name command would
+# intercept the skill menu row); archive scanning stays lazy (gesture/route
+# only). No service, no port, no timer, no apply-time session read.
+- insert: [{ id: dsh-plugin-teamwork, name: '@dsh-agy/dsh-plugin-teamwork' }]

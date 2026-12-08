@@ -1,0 +1,55 @@
+{
+  "name": "@dsh-agy/dsh-plugin-teamwork",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Teamwork tree plugin: native /teamwork skill gesture (agent/pre-step gate), same-origin GET data routes, live-only pane-tab tree UI, idempotent skill install; archive scan/verify is CLI/automation-only and is not registered in the production UI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dax233/dsh-teamwork.git"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./tools/*": "./tools/*",
+    "./skills/*": "./skills/*",
+    "./assets/*": "./assets/*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.3"
+  },
+  "scripts": {
+    "scan": "node tools/teamwork.mjs scan"
+  },
+  "files": [
+    "lib/",
+    "skills/",
+    "assets/",
+    "tools/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}
